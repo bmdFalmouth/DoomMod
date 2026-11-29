@@ -33,7 +33,7 @@ class Cat : Actor
 	const MEOW_CHANCE=60;
 	const MAX_SECS_SLEEP=5;
 	const EAT_AMOUNT=1;
-	const HUNGRY_THRESHOLD=50;
+	const HUNGRY_THRESHOLD=30;
 	const MAX_SECS_HUNGRY=10;
 	const HUNGRY_DECREMENT=20;
 	const MAX_SECS_EAT=10;
@@ -235,6 +235,7 @@ class Cat : Actor
 			if (!(InStateSequence(CurState, ResolveState("Pets"))))
 			{
 				GameLogicThinker.GetInstance().IncreasePetsStat();
+				TutorialLogicThinker.GetInstance().completePetTheCat();
 				SetState(FindState("Pets"));
 			}
 		}
@@ -270,7 +271,14 @@ class Cat : Actor
 				hungerCounter=0;
 				hungerSeconds=0;
 			}
+			CheckHunger();
+
 		}
+
+	}
+
+	void CheckHunger()
+	{
 		if (hunger<HUNGRY_THRESHOLD)
 		{
 			if (!(InStateSequence(CurState, ResolveState("Hungry"))))
@@ -282,7 +290,7 @@ class Cat : Actor
 
 	void TutorialUpdate()
 	{
-
+		CheckHunger();
 	}
 
 	void A_Scratch()
@@ -337,5 +345,10 @@ class Cat : Actor
 	void SetInTutorial(bool inTut)
 	{
 		inTutorial=inTut;
+	}
+
+	void SetHunger(int h)
+	{
+		hunger=h;
 	}
 }

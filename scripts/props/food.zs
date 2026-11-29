@@ -55,8 +55,7 @@ class CatFood : Actor
 	override void PostBeginPlay() 
     {
         super.PostBeginPlay();
-		amount=100;
-        sprite = GetSpriteIndex(BOWL_SPRITES[CalculateSpriteIndex()]);
+		SetAmount(100);
     }
 
 	bool IsEmpty()
@@ -80,8 +79,14 @@ class CatFood : Actor
 
 	void Fill()
 	{
-		amount=100;
-		sprite = GetSpriteIndex(BOWL_SPRITES[3]);
+		SetAmount(100);	
+	}
+
+	void SetAmount(int a)
+	{
+		amount=a;
+		console.printf(String.Format("%i amount of car food"),amount);
+		sprite = GetSpriteIndex(BOWL_SPRITES[CalculateSpriteIndex()]);
 	}
 
 }

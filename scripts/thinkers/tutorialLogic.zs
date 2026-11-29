@@ -22,13 +22,20 @@ class TutorialLogicThinker : Thinker
         foodEntry.setDisplayString("Use the number keys to select food, fill the bowl by movng close and clicking on it");
         foodEntry.setPosition((120,40));
 
+        UIEntry dreamiesEntry=New('UIEntry');
+        dreamiesEntry.setDisplayString("Use the number keys to select dreamies, left click to shake, right click to feed");
+        dreamiesEntry.setPosition((120,40));        
+
         UIEntry completeEntry=New('UIEntry');
         completeEntry.setDisplayString("Completed Tutorial");
         completeEntry.setPosition((120,40));
 
         tutorialEntries.push(completeEntry);
+        tutorialEntries.push(dreamiesEntry);
         tutorialEntries.push(foodEntry);
         tutorialEntries.push(petEntry);
+
+        
 
     }
 
@@ -43,6 +50,8 @@ class TutorialLogicThinker : Thinker
         catFood=CatFood(Level.CreateActorIterator(CAT_FOOD_ID,"CatFood").Next());
         if (catFood!=null)
         {
+            catFood.Fill();
+            catFood.SetAmount(10);
             console.printf("Tutorial - Found Cat Food");
         }
         cat=Cat(level.CreateActorIterator(CAT_ID,"Cat").Next());
@@ -55,8 +64,8 @@ class TutorialLogicThinker : Thinker
         if (player!=null)
         {
             player.ClearInventory();
-            player.GiveInventory("Dreamies",1);
-            player.GiveInventory("FoodPuch",1);
+            //player.GiveInventory("Dreamies",1);
+            //player.GiveInventory("FoodPuch",1);
             player.GiveInventory("Pet",1);
             
             console.printf("Tutorial - Found Player");
@@ -67,7 +76,14 @@ class TutorialLogicThinker : Thinker
     void completePetTheCat()
     {
         tutorialEntries.pop();
-        //give food
+        //give food to player
+        player.GiveInventory("FoodPuch", 1);
+        cat.SetHunger(10);
+    }
+
+    void completeFeedTheCat()
+    {
+
     }
 
     void competeTutorial()
