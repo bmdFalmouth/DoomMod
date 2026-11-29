@@ -16,13 +16,18 @@ class TutorialLogicThinker : Thinker
 
         UIEntry petEntry=New('UIEntry');
         petEntry.setDisplayString("Get close to the cat, and click left mouse to pet");
-        petEntry.setPosition((120,5));
+        petEntry.setPosition((120,40));
+
+        UIEntry foodEntry=New('UIEntry');
+        foodEntry.setDisplayString("Use the number keys to select food, fill the bowl by movng close and clicking on it");
+        foodEntry.setPosition((120,40));
 
         UIEntry completeEntry=New('UIEntry');
         completeEntry.setDisplayString("Completed Tutorial");
-        completeEntry.setPosition((120,5));
+        completeEntry.setPosition((120,40));
 
         tutorialEntries.push(completeEntry);
+        tutorialEntries.push(foodEntry);
         tutorialEntries.push(petEntry);
 
     }
@@ -44,6 +49,7 @@ class TutorialLogicThinker : Thinker
         if (cat!=null)
         {
             console.printf("Tutorial - Found Cat");
+            cat.SetInTutorial(true);
         }
         player=MyPlayer(players[consoleplayer].mo);
         if (player!=null)
@@ -61,6 +67,12 @@ class TutorialLogicThinker : Thinker
     void completePetTheCat()
     {
         tutorialEntries.pop();
+        //give food
+    }
+
+    void competeTutorial()
+    {
+        Exit_Normal(0);
     }
 
     static TutorialLogicThinker GetInstance()

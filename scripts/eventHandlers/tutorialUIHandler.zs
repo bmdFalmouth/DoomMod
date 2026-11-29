@@ -19,12 +19,13 @@ class TutorialUIHandler : EventHandler
             double lineHeight = tutorialFont.mFont.GetHeight(); //this will be used for vertical spacing
             // Start printing at the top left corner:
             Vector2 strPos = currentEntry.getPosition();
+            strPos.x=-80;
 
             StatusBar.BeginHud();
             // Iterate over each separate string and draw it:
             for (int i = 0; i < brlines.Count(); i++)
             {
-                StatusBar.DrawString(tutorialFont, brlines.StringAt(i), strPos, StatusBar.DI_SCREEN_LEFT_TOP|StatusBar.DI_TEXT_ALIGN_CENTER, 
+                StatusBar.DrawString(tutorialFont, brlines.StringAt(i), strPos, StatusBar.DI_SCREEN_CENTER_TOP, 
                 Font.CR_Gold);
                 strPos.y += lineHeight; //move the position down according to the height of the font
             }

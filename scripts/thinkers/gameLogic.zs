@@ -1,5 +1,7 @@
 class GameLogicThinker : Thinker
 {
+     const CAT_ID=100;
+     
     //This is around 5 minutes
     //const MaxGameTime=10500;
     int MaxGameTime;
@@ -15,6 +17,7 @@ class GameLogicThinker : Thinker
     const MaxGameTimeID="MaxGameTime";
 
     MyPlayer player;
+    Cat cat;
 
     override void PostBeginPlay()
     {
@@ -66,6 +69,13 @@ class GameLogicThinker : Thinker
         numberOfTreats=0;
         numberOfPets=0;
         numberOfSleeps=0;
+
+        cat=Cat(level.CreateActorIterator(CAT_ID,"Cat").Next());
+        if (cat!=null)
+        {
+            console.printf("Game - Found Cat");
+            cat.SetInTutorial(false);
+        }
 
         player=MyPlayer(players[consoleplayer].mo);
         if (player!=null)

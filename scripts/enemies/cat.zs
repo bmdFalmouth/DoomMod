@@ -64,6 +64,8 @@ class Cat : Actor
 
 	Vector3 eatingOffsets;
 	Vector3 eatingPos;
+	
+	bool inTutorial;
 
 
 	States
@@ -213,6 +215,7 @@ class Cat : Actor
 
 
 		firstSee=true;
+		inTutorial=false;
 	}
 
 
@@ -240,7 +243,22 @@ class Cat : Actor
 	override void Tick()
 	{
 		Super.Tick();
-	
+		if (!inTutorial){
+			GameUpdate();
+		}
+		else
+		{
+			TutorialUpdate();
+		}
+
+		//move thought bubble
+		//thoughtBubble
+		thoughtPos=Vec3Offset(thoughtOffsets.x, thoughtOffsets.y, thoughtOffsets.z);
+		thoughtBubble.SetOrigin(thoughtPos,true);
+	}
+
+	void GameUpdate()
+	{
 		//console.printf(String.Format("Hunger %i",hunger));
 		hungerCounter++;
 		if ((hungerCounter%35)==0)
@@ -260,11 +278,11 @@ class Cat : Actor
 				SetState(FindState("Hungry"));
 			}
 		}
+	}
 
-		//move thought bubble
-		//thoughtBubble
-		thoughtPos=Vec3Offset(thoughtOffsets.x, thoughtOffsets.y, thoughtOffsets.z);
-		thoughtBubble.SetOrigin(thoughtPos,true);
+	void TutorialUpdate()
+	{
+
 	}
 
 	void A_Scratch()
@@ -314,5 +332,10 @@ class Cat : Actor
 		SetState(FindState("Treats"));
 		Speed=6;
 		hunger+=10;
+	}
+
+	void SetInTutorial(bool inTut)
+	{
+		inTutorial=inTut;
 	}
 }
