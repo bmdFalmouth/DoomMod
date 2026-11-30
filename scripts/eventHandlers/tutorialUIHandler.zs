@@ -11,15 +11,14 @@ class TutorialUIHandler : EventHandler
         if (tutorialLogic!=null){
             UIEntry currentEntry=tutorialLogic.GetCurrentTutorialEntry();
             //String teststring = "Officia nostrum suscipit laborum voluptates explicabo suscipit. Amet illum odit asperiores aut mollitia eaque. Est et officiis rerum. At recusandae est eos.";
-            HudFont tutorialFont=HudFont.Create(bigFont);
-
+            HudFont tutorialFont=HudFont.Create(smallfont);
             // Create an instance of BrokenLines and break the lines
             // using the font initialized above:
-            BrokenLines brlines = tutorialFont.mFont.BreakLines(currentEntry.getDisplayString(), 250);
+            BrokenLines brlines = tutorialFont.mFont.BreakLines(currentEntry.getDisplayString(), 125);
             double lineHeight = tutorialFont.mFont.GetHeight(); //this will be used for vertical spacing
             // Start printing at the top left corner:
             Vector2 strPos = currentEntry.getPosition();
-            strPos.x=-80;
+            strPos.x=-60;
 
             StatusBar.BeginHud();
             // Iterate over each separate string and draw it:

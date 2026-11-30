@@ -16,19 +16,19 @@ class TutorialLogicThinker : Thinker
 
         UIEntry petEntry=New('UIEntry');
         petEntry.setDisplayString("Get close to the cat, and click left mouse to pet");
-        petEntry.setPosition((120,40));
+        petEntry.setPosition((120,20));
 
         UIEntry foodEntry=New('UIEntry');
         foodEntry.setDisplayString("Use the number keys to select food, fill the bowl by movng close and clicking on it");
-        foodEntry.setPosition((120,40));
+        foodEntry.setPosition((120,20));
 
         UIEntry dreamiesEntry=New('UIEntry');
         dreamiesEntry.setDisplayString("Use the number keys to select dreamies, left click to shake, right click to feed");
-        dreamiesEntry.setPosition((120,40));        
+        dreamiesEntry.setPosition((120,20));        
 
         UIEntry completeEntry=New('UIEntry');
         completeEntry.setDisplayString("Completed Tutorial");
-        completeEntry.setPosition((120,40));
+        completeEntry.setPosition((120,20));
 
         tutorialEntries.push(completeEntry);
         tutorialEntries.push(dreamiesEntry);
