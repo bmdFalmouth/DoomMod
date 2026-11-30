@@ -83,7 +83,9 @@ class TutorialLogicThinker : Thinker
 
     void completeFeedTheCat()
     {
-
+        tutorialEntries.pop();
+        player.GiveInventory("Dreamies",1);
+        cat.SetHunger(100);
     }
 
     void competeTutorial()
