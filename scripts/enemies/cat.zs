@@ -235,7 +235,6 @@ class Cat : Actor
 			if (!(InStateSequence(CurState, ResolveState("Pets"))))
 			{
 				GameLogicThinker.GetInstance().IncreasePetsStat();
-				TutorialLogicThinker.GetInstance().completePetTheCat();
 				SetState(FindState("Pets"));
 			}
 		}

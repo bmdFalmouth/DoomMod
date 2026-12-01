@@ -85,7 +85,7 @@ class CatFood : Actor
 	void SetAmount(int a)
 	{
 		amount=a;
-		console.printf(String.Format("%i amount of car food"),amount);
+		console.printf(String.Format("%i amount of car food",amount));
 		sprite = GetSpriteIndex(BOWL_SPRITES[CalculateSpriteIndex()]);
 	}
 

@@ -1,5 +1,16 @@
+enum TutorialState
+{
+	PETS,
+    FEED,
+    SHAKE_DREAMIES,
+    FEED_DREAMIES
+}
+
 class TutorialLogicThinker : Thinker
 {
+
+    //this class will manage the tutorial state, I don't think the UI System needs to be complex
+    //We have a state, associated UI Element, Update and OnCompletion event
     const CAT_FOOD_ID=200;
     const CAT_ID=100;
 
@@ -7,41 +18,45 @@ class TutorialLogicThinker : Thinker
     CatFood catFood;
     Cat cat;
 
-    array <UIEntry> tutorialEntries; 
+    TutorialState currentTutorialState;
+
+    UIEntry petEntry;
+    UIEntry foodEntry;
+    UIEntry shakeDreamiesEntry;
+    UIEntry feedDreamiesEntry;
+    UIEntry completeEntry;
+
+    UIEntry currentEntry;
 
     override void PostBeginPlay()
     {
         Super.PostBeginPlay();
-        tutorialEntries.Clear();
 
-        UIEntry petEntry=New('UIEntry');
+        petEntry=New('UIEntry');
         petEntry.setDisplayString("Get close to the cat, and click left mouse to pet");
         petEntry.setPosition((120,20));
 
-        UIEntry foodEntry=New('UIEntry');
+        foodEntry=New('UIEntry');
         foodEntry.setDisplayString("Use the number keys to select food, fill the bowl by movng close and clicking on it");
         foodEntry.setPosition((120,20));
 
-        UIEntry dreamiesEntry=New('UIEntry');
-        dreamiesEntry.setDisplayString("Use the number keys to select dreamies, left click to shake, right click to feed");
-        dreamiesEntry.setPosition((120,20));        
+        shakeDreamiesEntry=New('UIEntry');
+        shakeDreamiesEntry.setDisplayString("Use the number keys to select dreamies, left click to shake");
+        shakeDreamiesEntry.setPosition((120,20));        
 
-        UIEntry completeEntry=New('UIEntry');
+        completeEntry=New('UIEntry');
         completeEntry.setDisplayString("Completed Tutorial");
         completeEntry.setPosition((120,20));
 
-        tutorialEntries.push(completeEntry);
-        tutorialEntries.push(dreamiesEntry);
-        tutorialEntries.push(foodEntry);
-        tutorialEntries.push(petEntry);
+        currentEntry=petEntry;
 
-        
 
+        currentTutorialState=PETS;
     }
 
     clearscope UIEntry GetCurrentTutorialEntry()
     {
-        return tutorialEntries[tutorialEntries.size()-1];
+        return currentEntry;
     }
 
     void Init()
@@ -73,9 +88,57 @@ class TutorialLogicThinker : Thinker
 
     }
 
+    override void Tick()
+    {
+        Super.Tick();
+        switch(currentTutorialState)
+        {
+            case PETS:
+            {
+                onPets();
+                break;
+            }
+            case FEED:
+            {
+                onFeed();
+                break;
+            }
+            case SHAKE_DREAMIES:
+            {
+                onShakeDreamies();
+                break;
+            }
+            case FEED_DREAMIES:
+            {
+                onFeedDreamies();
+                break;
+            }
+        }
+    }
+
+    void onPets()
+    {
+
+    }
+
+    void onFeed()
+    {
+        
+    }
+
+    void onShakeDreamies()
+    {
+
+    }
+
+    void onFeedDreamies()
+    {
+
+    }
+
+
     void completePetTheCat()
     {
-        tutorialEntries.pop();
         //give food to player
         player.GiveInventory("FoodPuch", 1);
         cat.SetHunger(10);
@@ -83,7 +146,6 @@ class TutorialLogicThinker : Thinker
 
     void completeFeedTheCat()
     {
-        tutorialEntries.pop();
         player.GiveInventory("Dreamies",1);
         cat.SetHunger(100);
     }
