@@ -163,7 +163,7 @@ class Cat : Actor
 				if (hunger>HUNGRY_THRESHOLD)
 				{
 					target=players[0].mo;
-					StatsStoreThinker.GetInstance().IncreaseTreatStat();
+					StatsStoreThinker.GetInstance().IncreaseFeedStat();
 					
 					return ResolveState("See");
 				}
@@ -333,6 +333,7 @@ class Cat : Actor
 		A_StartSound("enemies/cat/meow1",soundChannel,CHANF_DEFAULT);
 		Speed=30;
 		A_Chase("Melee",null,CHF_NORANDOMTURN);
+		StatsStoreThinker.GetInstance().IncreaseShakeStat();
 	}
 
 	void TakeDreamies()
@@ -340,6 +341,7 @@ class Cat : Actor
 		SetState(FindState("Treats"));
 		Speed=6;
 		hunger+=10;
+		StatsStoreThinker.GetInstance().IncreaseTreatStat();
 	}
 
 	void SetInTutorial(bool inTut)

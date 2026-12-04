@@ -44,6 +44,10 @@ class TutorialLogicThinker : Thinker
         shakeDreamiesEntry.setDisplayString("Use the number keys to select dreamies, left click to shake");
         shakeDreamiesEntry.setPosition((120,20));        
 
+        feedDreamiesEntry=New('UIEntry');
+        feedDreamiesEntry.setDisplayString("Use the number keys to select dreamies, move close to the cat and right click to feed");
+        feedDreamiesEntry.setPosition((120,20)); 
+
         completeEntry=New('UIEntry');
         completeEntry.setDisplayString("Completed Tutorial");
         completeEntry.setPosition((120,20));
@@ -118,22 +122,34 @@ class TutorialLogicThinker : Thinker
 
     void onPets()
     {
-
+        if (StatsStoreThinker.GetInstanceReadOnly().GetPetsStat() > 3)
+        {
+            completePetTheCat();
+        }
     }
 
     void onFeed()
     {
-        
+        if (StatsStoreThinker.GetInstanceReadOnly().GetFeedsStat() > 3)
+        {
+            completeFeedTheCat();
+        }  
     }
 
     void onShakeDreamies()
     {
-
+        if (StatsStoreThinker.GetInstanceReadOnly().GetShakeStat() > 3)
+        {
+            completeShakeDreamies();
+        } 
     }
 
     void onFeedDreamies()
     {
-
+        if (StatsStoreThinker.GetInstanceReadOnly().GetTreatStat() > 3)
+        {
+            competeTutorial();
+        } 
     }
 
 
@@ -142,12 +158,26 @@ class TutorialLogicThinker : Thinker
         //give food to player
         player.GiveInventory("FoodPuch", 1);
         cat.SetHunger(10);
+        currentTutorialState=FEED;
+        StatsStoreThinker.GetInstance().Init();
+        currentEntry=foodEntry;
+        
     }
 
     void completeFeedTheCat()
     {
         player.GiveInventory("Dreamies",1);
         cat.SetHunger(100);
+        currentTutorialState=SHAKE_DREAMIES;
+        StatsStoreThinker.GetInstance().Init();
+        currentEntry=shakeDreamiesEntry;
+    }
+
+    void completeShakeDreamies()
+    {
+        currentTutorialState=FEED_DREAMIES;
+        StatsStoreThinker.GetInstance().Init();
+        currentEntry=feedDreamiesEntry;       
     }
 
     void competeTutorial()
