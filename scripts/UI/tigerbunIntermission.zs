@@ -7,7 +7,7 @@ class TigerbunIntermission : DoomStatusScreen
         Font textFont = content.mFont;
 		let tcolor = content.mColor;
 
-        GameLogicThinker gameLogic=GameLogicThinker.GetInstanceReadOnly();
+        StatsStoreThinker stats=StatsStoreThinker.GetInstanceReadOnly();
 
 		DrawText (textFont, tcolor, 50, 65, "Sleeps", shadow:true);
 		DrawText (textFont, tcolor, 50, 90, "Treats", shadow:true);
@@ -16,19 +16,19 @@ class TigerbunIntermission : DoomStatusScreen
 
         if (sp_state >= 2)
 		{
-            DrawText (textFont, tcolor, 270, 65, String.format("%d",gameLogic.GetSleepsStat()) ,shadow:true);
+            DrawText (textFont, tcolor, 270, 65, String.format("%d",stats.GetSleepsStat()) ,shadow:true);
 		}
 		if (sp_state >= 4)
 		{
-            DrawText (textFont, tcolor, 270, 90,String.format("%d",gameLogic.GetTreatStat()) ,shadow:true);
+            DrawText (textFont, tcolor, 270, 90,String.format("%d",stats.GetTreatStat()) ,shadow:true);
 		}
 		if (sp_state >= 6)
 		{
-            DrawText (textFont, tcolor, 270, 115,String.format("%d",gameLogic.GetPetsStat()) ,shadow:true);
+            DrawText (textFont, tcolor, 270, 115,String.format("%d",stats.GetPetsStat()) ,shadow:true);
 		}
 		if (sp_state >= 8)
 		{
-            DrawText (textFont, tcolor, 270, 140,String.format("%d",gameLogic.GetFeedsStat()) ,shadow:true);
+            DrawText (textFont, tcolor, 270, 140,String.format("%d",stats.GetFeedsStat()) ,shadow:true);
 		}
         if (sp_state >= 10)
 		{

@@ -5,10 +5,12 @@ class WorldSetupHandler:EventHandler
         if (Level.LevelNum == 0) // tutorial
         {
             TutorialLogicThinker.GetInstance().Init();
+            StatsStoreThinker.GetInstance().Init();
         }
         else{
             GameLogicThinker gameLogic=GameLogicThinker.GetInstance();
             gameLogic.Init();
+            StatsStoreThinker.GetInstance().Init();
         }
     }
 }

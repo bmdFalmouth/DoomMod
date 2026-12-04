@@ -17,6 +17,7 @@ version "4.11"
 //thinkers
 #include "scripts/thinkers/gameLogic.zs"
 #include "scripts/thinkers/tutorialLogic.zs"
+#include "scripts/thinkers/statsStore.zs"
 
 //Event Handlers
 #include "scripts/eventHandlers/gameTimeUIHandler.zs"

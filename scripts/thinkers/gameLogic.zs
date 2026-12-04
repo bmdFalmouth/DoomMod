@@ -1,3 +1,5 @@
+
+//need to decouple stats away from GameLogic
 class GameLogicThinker : Thinker
 {
      const CAT_ID=100;
@@ -96,54 +98,9 @@ class GameLogicThinker : Thinker
         }
     }
 
-    void IncreaseFeedStat()
-    {
-        numberOfFeeds++;
-    }
-
-    void IncreaseTreatStat()
-    {
-        numberOfTreats++;
-    }
-
-    void IncreasePetsStat()
-    {
-        numberOfPets++;
-    }
-
-    void IncreaseSleepsStat()
-    {
-        numberOfSleeps++;
-    }
-
-    clearscope String GetStats()
-    {
-        return String.Format("Sleeps : %d\nTreats : %d\nPets : %d\nFeeds :%d",numberOfSleeps,numberOfTreats,numberOfPets,numberOfFeeds);
-    }
-
     clearscope int GetCurrentTime()
     {
         return currentGameTime;
-    }
-
-    clearscope int GetSleepsStat()
-    {
-        return numberOfSleeps;
-    }
-
-    clearscope int GetTreatStat()
-    {
-        return numberOfTreats;
-    }
-
-    clearscope int GetPetsStat()
-    {
-        return numberOfPets;
-    }
-
-    clearscope int GetFeedsStat()
-    {
-        return numberOfFeeds;
     }
 
     static GameLogicThinker GetInstance()
