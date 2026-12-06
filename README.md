@@ -30,6 +30,10 @@ Please submit issues to the following:
 
 https://github.com/bmdFalmouth/DoomMod/issues
 
+Acknowledgements
+================
+Footstep_Carpet_01.wav by scholzi982 -- https://freesound.org/s/566180/ -- License: Attribution 3.0
+
 
 Starting tutorial
 =================
