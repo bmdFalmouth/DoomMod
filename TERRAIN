@@ -1,0 +1,6 @@
+Terrain carpet
+{
+    StepSounds terrain/step/carpet
+}
+
+Defaultterrain carpet
