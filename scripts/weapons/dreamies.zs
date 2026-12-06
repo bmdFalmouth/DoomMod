@@ -72,7 +72,6 @@ class Dreamies : Weapon
 			if (t.HitActor){
 				Cat cat = Cat(t.HitActor);
 				if (cat!=null){
-					StatsStoreThinker.GetInstance().IncreaseTreatStat();
 					cat.TakeDreamies();
 				}
 			}
