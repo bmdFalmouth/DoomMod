@@ -1,6 +1,9 @@
 Terrain carpet
 {
     StepSounds terrain/step/carpet
+    StepVolume 1.0
+    WalkStepTics 16
+    RunStepTics 8
 }
 
 Defaultterrain carpet

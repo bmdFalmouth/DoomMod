@@ -10,6 +10,8 @@ class MyPlayer : DoomPlayer
         Player.WeaponSlot 1,"Pet";
         Player.WeaponSlot 2,"FoodPuch";
         Player.WeaponSlot 3,"Dreamies";
+
+        +PLAYERPAWN.MAKEFOOTSTEPS
     }
 
     override void Tick()
