@@ -8,7 +8,7 @@ Please note you will need a copy of gzDoom - https://zdoom.org/downloads and a c
 
 Instructions
 ============
-To run this game, you need to download gzDoom and a copy of Doom 2(or you can use FreeDom).
+To run this game, you need to download gzDoom and a copy of Doom 2(or you can use FreeDoom).
 
 Ensure you put the Doom 2 or FeeDoom mods in a location which gzDoom can see.
 
@@ -48,6 +48,3 @@ https://www.doomworld.com/forum/topic/74073-vanilla-level-editing-lesson-1-preli
 Scripting
 =========
 https://github.com/jekyllgrim/ZScript_Basics
-Replacing player - https://www.youtube.com/watch?v=RelCoIzOd0g 
-
-Now on a release
