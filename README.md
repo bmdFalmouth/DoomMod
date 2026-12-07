@@ -33,6 +33,7 @@ https://github.com/bmdFalmouth/DoomMod/issues
 Acknowledgements
 ================
 Footstep_Carpet_01.wav by scholzi982 -- https://freesound.org/s/566180/ -- License: Attribution 3.0
+Footstep.WAV by xmike80x -- https://freesound.org/s/706207/ -- License: Creative Commons 0
 
 
 Starting tutorial

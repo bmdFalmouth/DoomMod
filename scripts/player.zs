@@ -18,5 +18,17 @@ class MyPlayer : DoomPlayer
     {
         Super.Tick();
     }
+/*
+    override void MakeFootsteps()
+    {
+        let Ground = GetFloorTerrain();
+        if (Ground)
+            Console.Printf("Terrain: %s", Ground.TerrainName);
+        else
+            Console.Printf("Terrain: NONE");
+        
+        Console.Printf("Floor texture: %s", TexMan.GetName(CurSector.GetTexture(Sector.floor)));
+        Super.MakeFootsteps();
+    }*/
 
 }

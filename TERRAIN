@@ -1,9 +1,18 @@
 Terrain carpet
 {
     StepSounds terrain/step/carpet
+    StepVolume 0.8
+    WalkStepTics 16
+    RunStepTics 8
+}
+
+Terrain hard
+{
+    StepSounds terrain/step/hard
     StepVolume 1.0
     WalkStepTics 16
     RunStepTics 8
 }
 
-Defaultterrain carpet
+floor LIVFLR carpet
+floor KITCHFLR hard
