@@ -4,6 +4,7 @@ class Dreamies : Weapon
 	Default
 	{
 		Weapon.SelectionOrder 3702;
+		Weapon.UpSound "weapons/dreamies/select";
 		Tag "Dreamies";
 		+WEAPON.MELEEWEAPON
 	}

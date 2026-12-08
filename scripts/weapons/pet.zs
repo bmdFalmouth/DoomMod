@@ -4,6 +4,7 @@ class Pet : Weapon
 	Default
 	{
 		Weapon.SelectionOrder 3700;
+		Weapon.UpSound "weapons/hand/select";
 		Tag "$TAG_HUG";
 		+WEAPON.MELEEWEAPON
 	}

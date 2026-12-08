@@ -4,6 +4,7 @@ class FoodPuch : Weapon
 	Default
 	{
 		Weapon.SelectionOrder 3701;
+		Weapon.UpSound "weapons/food/select";
 		Tag "FoodPouch";
 		+WEAPON.MELEEWEAPON
 	}
