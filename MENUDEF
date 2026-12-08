@@ -29,3 +29,10 @@ LISTMENU "MainMenu"
     }
     PatchItem "M_QUITG", "q", "QuitMenu", 0    
 }
+
+LISTMENU "EpisodeMenu"
+{
+    LineSpacing 16	// This must account for some single-graphic replacements, so it cannot be widened
+    Position 180, 80
+    Font "BigFont", "Red"
+}
