@@ -36,7 +36,7 @@ map e1m1 lookup "Livng Room"
    par = 30
    sucktime = 1
    next="EndTitle"
-   ExitPic="TBTITLE"
+   ExitPic="INTBACK"
 }
 
 map tutorial lookup "Tutorial"
