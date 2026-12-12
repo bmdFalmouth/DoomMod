@@ -1,0 +1,83 @@
+name: Release build
+
+# Fires whenever main is merged into release (that merge lands as a push to release).
+on:
+  push:
+    branches:
+      - release
+
+# Lets the release job create a GitHub Release using the automatic token.
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            os: windows-latest
+            archive_name: tigerbun-windows.zip
+            ipk3_dest: release/win/tigerbun.ipk3
+            zip_root: release/win
+            zip_whole_folder: false
+          - platform: macos
+            os: macos-latest
+            archive_name: tigerbun-macos.zip
+            ipk3_dest: release/mac.app/Contents/Resources/tigerbun.ipk3
+            zip_root: release/mac.app
+            zip_whole_folder: true
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # TODO: replace this with whatever actually builds TigerBun.ipk3 (a script, a Makefile, etc.)
+      # This assumes a `src/` folder holding the mod's internal layout (IWADINFO, MAPINFO, zscript/, ...)
+      - name: Build the ipk3
+        shell: bash
+        run: |
+          mkdir -p dist
+          cd src
+          zip -r -X ../dist/TigerBun.ipk3 .
+
+      - name: Place the ipk3 next to the engine
+        shell: bash
+        run: |
+          mkdir -p "$(dirname '${{ matrix.ipk3_dest }}')"
+          cp dist/TigerBun.ipk3 "${{ matrix.ipk3_dest }}"
+
+      - name: Zip the release folder
+        shell: bash
+        run: |
+          if [ "${{ matrix.zip_whole_folder }}" = "true" ]; then
+            zip -r -X -y "${{ matrix.archive_name }}" "${{ matrix.zip_root }}"
+          else
+            (cd "${{ matrix.zip_root }}" && zip -r -X "$OLDPWD/${{ matrix.archive_name }}" .)
+          fi
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.archive_name }}
+          path: ${{ matrix.archive_name }}
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-${{ github.run_number }}
+          name: Tigerbun Mod ${{ github.run_number }}
+          files: artifacts/**/*.zip
