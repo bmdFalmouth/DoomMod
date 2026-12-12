@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     'UZDoom.app/Contents/MacOS/uzdoom'
+relocations:     []
+...
