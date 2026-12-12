@@ -7,27 +7,28 @@ DEFAULTLISTMENU
 
 LISTMENU "MainMenu"
 {
-    LineSpacing 16	// This must account for some single-graphic replacements, so it cannot be widened
-	StaticPatch 110, 0, "m_title"
-	Position 97, 80
-    PatchItem "M_NGAME", "n", "PlayerclassMenu"
+    Font "BigFont", "Red"
+    LineSpacing 16
+    StaticPatch 110, 0, "m_title"
+    Position 97, 80
+    TextItem "New Game", "n", "PlayerclassMenu"
     ifOption(SwapMenu)
     {
-        PatchItem "M_LOADG", "l", "LoadGameMenu", 0
-        PatchItem "M_SAVEG", "s", "SaveGameMenu",0
-        PatchItem "M_OPTION","o", "OptionsMenu", 0
+        TextItem "Load Game", "l", "LoadGameMenu", 0
+        TextItem "Save Game", "s", "SaveGameMenu", 0
+        TextItem "Options", "o", "OptionsMenu", 0
     }
     else
     {
-        PatchItem "M_OPTION","o", "OptionsMenu", 0
-        PatchItem "M_LOADG", "l", "LoadGameMenu", 0
-        PatchItem "M_SAVEG", "s", "SaveGameMenu", 0
+        TextItem "Options", "o", "OptionsMenu", 0
+        TextItem "Load Game", "l", "LoadGameMenu", 0
+        TextItem "Save Game", "s", "SaveGameMenu", 0
     }
     ifOption(ReadThis)
     {
-        PatchItem "M_RDTHIS","r", "ReadThisMenu", 0
+        TextItem "Read This!", "r", "ReadThisMenu", 0
     }
-    PatchItem "M_QUITG", "q", "QuitMenu", 0    
+    TextItem "Quit", "q", "QuitMenu", 0
 }
 
 LISTMENU "EpisodeMenu"

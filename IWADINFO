@@ -1,0 +1,10 @@
+IWad
+{
+    Name        = "Tigerbun Sitting"          // shown in the IWAD picker
+    Autoname    = "Tigerbun"           // base name for config/saves
+    Game        = "Doom"             // engine compatibility base
+    Config      = "Tigerbun"           // config file section
+    MustContain = "IWADINFO"    // identifies THIS iwad uniquely
+    BannerColors = "00 00 00", "ff ff ff"  // startup banner colours
+    IWADName    = "tigerbun.ipk3"
+}

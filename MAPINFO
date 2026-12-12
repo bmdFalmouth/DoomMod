@@ -12,6 +12,67 @@ GameInfo{
   intermissioncounter = true
 }
 
+skill baby
+{
+    AmmoFactor = 2.0
+    DamageFactor = 0.5
+    SpawnFilter = Baby
+    PicName = "M_JKILL"
+    Key = "i"
+    TextColor = "Green"
+    AutoUseHealth
+    EasyBossBrain
+    Name = "I'm too young to die."
+}
+
+skill easy
+{
+    AmmoFactor = 1.0
+    DamageFactor = 1.0
+    SpawnFilter = Easy
+    PicName = "M_ROUGH"
+    Key = "h"
+    TextColor = "White"
+    Name = "Hey, not too rough."
+}
+
+skill normal
+{
+    AmmoFactor = 1.0
+    DamageFactor = 1.0
+    SpawnFilter = Normal
+    PicName = "M_HURT"
+    Key = "u"
+    TextColor = "White"
+    DefaultSkill
+    Name = "Hurt me plenty."
+}
+
+skill hard
+{
+    AmmoFactor = 1.0
+    DamageFactor = 1.0
+    SpawnFilter = Hard
+    PicName = "M_ULTRA"
+    Key = "v"
+    TextColor = "White"
+    Name = "Ultra-Violence."
+}
+
+skill nightmare
+{
+    AmmoFactor = 2.0
+    DamageFactor = 2.0
+    SpawnFilter = Nightmare
+    PicName = "M_NMARE"
+    Key = "n"
+    TextColor = "Red"
+    FastMonsters
+    DisableCheats
+    MustConfirm
+    Name = "Nightmare!"
+}
+
 clearepisodes
 episode tutorial
 {
