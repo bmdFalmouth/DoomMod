@@ -27,8 +27,8 @@ jobs:
           - platform: macos
             os: macos-latest
             archive_name: TigerBun-macos.zip
-            ipk3_dest: release/mac.app/Contents/Resources/TigerBun.ipk3
-            zip_root: release/mac.app
+            ipk3_dest: release/UZDoom.app/Contents/Resources/TigerBun.ipk3
+            zip_root: release/UZDoom.app
             zip_whole_folder: true
 
     steps:
@@ -71,7 +71,7 @@ jobs:
           if [ "${{ matrix.zip_whole_folder }}" = "true" ]; then
             # ditto (Apple's recommended tool for this) preserves the .app bundle's
             # resource forks and code signature correctly, unlike plain zip.
-            # --keepParent keeps "mac.app" itself as the archive's top-level entry.
+            # --keepParent keeps "UZDoom.app" itself as the archive's top-level entry.
             ditto -c -k --sequesterRsrc --keepParent "${{ matrix.zip_root }}" "${{ matrix.archive_name }}"
           else
             (cd "${{ matrix.zip_root }}" && zip -r -X "$OLDPWD/${{ matrix.archive_name }}" .)
