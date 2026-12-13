@@ -27,8 +27,8 @@ jobs:
           - platform: macos
             os: macos-latest
             archive_name: TigerBun-macos.zip
-            ipk3_dest: release/mac.app/Contents/Resources/TigerBun.ipk3
-            zip_root: release/mac.app
+            ipk3_dest: release/UZDoom.app/Contents/Resources/TigerBun.ipk3
+            zip_root: release/UZDoom.app
             zip_whole_folder: true
 
     steps:
@@ -56,15 +56,23 @@ jobs:
           mkdir -p "$(dirname '${{ matrix.ipk3_dest }}')"
           cp dist/TigerBun.ipk3 "${{ matrix.ipk3_dest }}"
 
+      # Ad-hoc signing (free, no Apple Developer account) gives the app a self-consistent
+      # signature so Gatekeeper's integrity check passes. It does NOT notarize the app, so
+      # Gatekeeper will likely still warn "unidentified developer" on first launch — but that
+      # has a normal "Open Anyway" path, unlike the dead-end "is damaged" message.
+      - name: Ad-hoc code-sign the macOS app (macOS only)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: codesign --force --deep --sign - "${{ matrix.zip_root }}"
+
       - name: Zip the release folder
         shell: bash
         run: |
-          # Zip from the PARENT of zip_root, so the archive's top-level entry is
-          # just the folder's own name (e.g. mac.app), not the release/ prefix.
-          parent="$(dirname "${{ matrix.zip_root }}")"
-          base="$(basename "${{ matrix.zip_root }}")"
           if [ "${{ matrix.zip_whole_folder }}" = "true" ]; then
-            (cd "$parent" && zip -r -X -y "$OLDPWD/${{ matrix.archive_name }}" "$base")
+            # ditto (Apple's recommended tool for this) preserves the .app bundle's
+            # resource forks and code signature correctly, unlike plain zip.
+            # --keepParent keeps "mac.app" itself as the archive's top-level entry.
+            ditto -c -k --sequesterRsrc --keepParent "${{ matrix.zip_root }}" "${{ matrix.archive_name }}"
           else
             (cd "${{ matrix.zip_root }}" && zip -r -X "$OLDPWD/${{ matrix.archive_name }}" .)
           fi
