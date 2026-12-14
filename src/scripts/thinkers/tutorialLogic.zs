@@ -71,23 +71,17 @@ class TutorialLogicThinker : Thinker
         {
             catFood.Fill();
             catFood.SetAmount(10);
-            console.printf("Tutorial - Found Cat Food");
         }
         cat=Cat(level.CreateActorIterator(CAT_ID,"Cat").Next());
         if (cat!=null)
         {
-            console.printf("Tutorial - Found Cat");
             cat.SetInTutorial(true);
         }
         player=MyPlayer(players[consoleplayer].mo);
         if (player!=null)
         {
             player.ClearInventory();
-            //player.GiveInventory("Dreamies",1);
-            //player.GiveInventory("FoodPuch",1);
             player.GiveInventory("Pet",1);
-            
-            console.printf("Tutorial - Found Player");
         }
 
     }

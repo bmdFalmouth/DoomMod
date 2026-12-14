@@ -260,7 +260,6 @@ class Cat : Actor
 
 	void GameUpdate()
 	{
-		//console.printf(String.Format("Hunger %i",hunger));
 		hungerCounter++;
 		if ((hungerCounter%35)==0)
 		{
@@ -318,7 +317,6 @@ class Cat : Actor
 		}
 		else
 		{
-			console.printf("Cat food not found");
 			return;
 		}		
 	}
