@@ -1,15 +1,19 @@
 # Changelog
 
-## 0.0.3 - 2026-12-13
+## 0.0.4 - 14-12-2026
+- Tided up and removed console prints
+- Added fake border textures to remove warning about border images being missing
+
+## 0.0.3 - 13-12-2026
 - Build issues resolved with Mac OS
 
-## 0.0.2 - 2026-11-20
+## 0.0.2 - 20-11-2026
 - First Standalone build
 - Added some addtional audio effects
 - Tutorial was added
 - Issues with intermission background resolved
 
-## 0.0.1 - 2026-11-01
+## 0.0.1 - 01-11-2026
 - First internal test build
 - This was just a build of the pk3 file
 - This had to be run with a copy of FreeDoom or Doom in order to function
