@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.5 - 15-12-2026
+- Fixed some missing textures on walls in tutorial
+- Fixed empty texture at top of the stairs
+
 ## 0.0.4 - 14-12-2026
 - Tided up and removed console prints
 - Added fake border textures to remove warning about border images being missing
