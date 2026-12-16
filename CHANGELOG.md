@@ -4,6 +4,10 @@
 - Fixed some missing textures on walls in tutorial
 - Fixed empty texture at top of the stairs
 
+On Windows, double-click tigerbun.bat to run.
+
+On Mac OS, double-click UZDoom to run, due to MacOS security settings you will need to approve the app in Settings & Privacy -https://support.apple.com/en-gb/102445
+
 ## 0.0.4 - 14-12-2026
 - Tided up and removed console prints
 - Added fake border textures to remove warning about border images being missing
