@@ -21,14 +21,14 @@ jobs:
           - platform: windows
             os: windows-latest
             archive_name: TigerBun-windows.zip
-            ipk3_dest: release/win/TigerBun.ipk3
-            zip_root: release/win
+            ipk3_dest: release-files/win/TigerBun.ipk3
+            zip_root: release-files/win
             zip_whole_folder: false
           - platform: macos
             os: macos-latest
             archive_name: TigerBun-macos.zip
-            ipk3_dest: release/UZDoom.app/Contents/Resources/TigerBun.ipk3
-            zip_root: release/UZDoom.app
+            ipk3_dest: release-files/UZDoom.app/Contents/Resources/TigerBun.ipk3
+            zip_root: release-files/UZDoom.app
             zip_whole_folder: true
 
     steps:
