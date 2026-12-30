@@ -14,7 +14,7 @@ class ConsoleCommandHandler : EventHandler
 
         if (e.Name ~== "set_cat_hunger")
         {
-            
+            gameLogic.SetCatHunger(e.Args[0]);
         }
     }
 }

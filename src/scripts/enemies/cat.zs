@@ -195,7 +195,7 @@ class Cat : Actor
 		hungerSeconds=0;
 		soundChannel=10;
 		seeCounter=0;
-		hunger=0;
+		hunger=100;
 		
 		thoughtOffsets.x=10;
 		thoughtOffsets.y=10;
