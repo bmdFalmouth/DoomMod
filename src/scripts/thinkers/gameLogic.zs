@@ -3,6 +3,7 @@
 class GameLogicThinker : Thinker
 {
      const CAT_ID=100;
+     const CAT_FOOD_ID=200;
      
     //This is around 5 minutes
     //const MaxGameTime=10500;
@@ -20,6 +21,7 @@ class GameLogicThinker : Thinker
 
     MyPlayer player;
     Cat cat;
+    CatFood catFood;
 
     override void PostBeginPlay()
     {
@@ -80,6 +82,8 @@ class GameLogicThinker : Thinker
             player.GiveInventory("FoodPuch", 2);
             player.GiveInventory("Dreamies", 3);
         }
+
+        catFood=CatFood(Level.CreateActorIterator(CAT_FOOD_ID,"CatFood").Next());
     }
 
     override void Tick()
@@ -95,6 +99,11 @@ class GameLogicThinker : Thinker
     void SetGameTime(int seconds)
     {
         currentGameTime=TicksPerSecond*seconds;
+    }
+
+    void SetCatHunger(int hunger)
+    {
+        cat.SetHunger(hunger);
     }
 
     clearscope int GetCurrentTime()

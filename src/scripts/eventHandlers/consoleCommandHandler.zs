@@ -11,5 +11,10 @@ class ConsoleCommandHandler : EventHandler
         {
             gameLogic.SetGameTime(e.Args[0]);
         }
+
+        if (e.Name ~== "set_cat_hunger")
+        {
+            
+        }
     }
 }
