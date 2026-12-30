@@ -92,6 +92,11 @@ class GameLogicThinker : Thinker
         }
     }
 
+    void SetGameTime(int seconds)
+    {
+        currentGameTime=TicksPerSecond*seconds;
+    }
+
     clearscope int GetCurrentTime()
     {
         return currentGameTime;

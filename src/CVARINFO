@@ -1,0 +1,9 @@
+//Debug mode
+server bool debug_mode = false;
+
+//time
+server int set_time = 0;
+
+//cat states
+server int set_cat_hunger=0;
+
