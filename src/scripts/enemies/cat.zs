@@ -154,6 +154,7 @@ class Cat : Actor
 		//we need to make sure we are just a bit offset from food
 		TBEA A 5{
 			SetOrigin(eatingPos,false);
+			A_FaceTarget();
 			//need to rewrite this!
 			thoughtBubble.ChangeThought(HUNGRY);
 			if (!catFood.IsEmpty())
@@ -164,7 +165,6 @@ class Cat : Actor
 				{
 					target=players[0].mo;
 					StatsStoreThinker.GetInstance().IncreaseFeedStat();
-					
 					return ResolveState("See");
 				}
 			}
@@ -195,7 +195,7 @@ class Cat : Actor
 		hungerSeconds=0;
 		soundChannel=10;
 		seeCounter=0;
-		hunger=100;
+		hunger=0;
 		
 		thoughtOffsets.x=10;
 		thoughtOffsets.y=10;
@@ -207,7 +207,7 @@ class Cat : Actor
 
 		catFood=CatFood(Level.CreateActorIterator(CAT_FOOD_ID,"CatFood").Next());
 
-		scratchingPost=ScratchingPost(Level.CreateActorIterator(SCRATCH_POST_ID,"ScratchingPost").Next());
+		//scratchingPost=ScratchingPost(Level.CreateActorIterator(SCRATCH_POST_ID,"ScratchingPost").Next());
 
 		eatingOffsets.x=-32;
 		eatingOffsets.y=0;
