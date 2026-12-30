@@ -153,6 +153,7 @@ class Cat : Actor
 	Eating:
 		//we need to make sure we are just a bit offset from food
 		TBEA A 5{
+			target=catFood;
 			SetOrigin(eatingPos,false);
 			A_FaceTarget();
 			//need to rewrite this!
